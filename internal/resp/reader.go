@@ -12,11 +12,11 @@ type Resp struct {
 	reader *bufio.Reader
 }
 
-func NewReader(rd io.Reader) *Resp {
+func NewReader(rd io.Reader) *Resp { // newReader creation method
 	return &Resp{reader: bufio.NewReader(rd)}
 }
 
-func (r *Resp) Read() (Value, error) {
+func (r *Resp) Read() (Value, error) { // read function to read the RESP and bind in to Value struct
 	_type, err := r.reader.ReadByte()
 	if err != nil {
 		return Value{}, err
@@ -32,6 +32,8 @@ func (r *Resp) Read() (Value, error) {
 		return Value{}, nil
 	}
 }
+
+// HELPER METHODS/ FUNCTIONS
 
 func (r *Resp) readBulk() (Value, error) {
 	v := Value{}

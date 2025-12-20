@@ -7,8 +7,8 @@ import (
 )
 
 func StartKVStore() {
-	var redisMap = make(map[string]string)
-	for val := range server.CommandsQueue {
+	var redisMap = make(map[string]string)  // KV store
+	for val := range server.CommandsQueue { // handling the commands
 		var res resp.Value
 		if val.Cmd.Typ != "array" {
 			val.ResultCh <- resp.Value{Typ: "string", Str: "FAIL"}
@@ -40,6 +40,6 @@ func StartKVStore() {
 				Str: fmt.Sprintf("ERR unknown command '%s'", val.Cmd.Array[0].Bulk),
 			}
 		}
-		val.ResultCh <- res
+		val.ResultCh <- res // sending response back through result channel
 	}
 }

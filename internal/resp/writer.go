@@ -10,17 +10,19 @@ type Writer struct {
 	writer *bufio.Writer
 }
 
-func NewWriter(rd io.Writer) *Writer {
+func NewWriter(rd io.Writer) *Writer { // function to create writer
 	return &Writer{writer: bufio.NewWriter(rd)}
 }
 
-func (w *Writer) Write(res Value) error {
+func (w *Writer) Write(res Value) error { // marshaling the response back to RESP and writing
 	bytes := res.Marshal()
 	if _, err := w.writer.Write(bytes); err != nil {
 		return err
 	}
 	return w.writer.Flush()
 }
+
+// HELPER METHOD
 
 func (v Value) Marshal() []byte {
 	switch v.Typ {

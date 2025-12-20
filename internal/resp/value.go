@@ -1,9 +1,8 @@
 package resp
 
-type Value struct {
+type Value struct { // struct used for handling the RESP request
 	Typ   string
 	Str   string
-	Num   int
 	Bulk  string
 	Array []Value
 }
