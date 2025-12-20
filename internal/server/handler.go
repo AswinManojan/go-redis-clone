@@ -1,21 +1,22 @@
-package helper
+package server
 
 import (
 	"fmt"
 	"io"
 	"net"
+	respdir "redis-clone/internal/resp"
 )
 
 var CommandsQueue = make(chan Command, 1024)
 
 type Command struct {
-	cmd      Value
-	resultCh chan Value
+	Cmd      respdir.Value
+	ResultCh chan respdir.Value
 }
 
 func HandleConnection(conn net.Conn) {
-	resp := NewReader(conn)
-	writer := NewWriter(conn)
+	resp := respdir.NewReader(conn)
+	writer := respdir.NewWriter(conn)
 	for {
 		commands, err := resp.Read()
 		if err != nil {
@@ -25,10 +26,10 @@ func HandleConnection(conn net.Conn) {
 			fmt.Println("error while reading: ", err)
 			return
 		}
-		replyChan := make(chan Value, 1)
+		replyChan := make(chan respdir.Value, 1)
 		CommandsQueue <- Command{
-			cmd:      commands,
-			resultCh: replyChan,
+			Cmd:      commands,
+			ResultCh: replyChan,
 		}
 
 		res := <-replyChan
